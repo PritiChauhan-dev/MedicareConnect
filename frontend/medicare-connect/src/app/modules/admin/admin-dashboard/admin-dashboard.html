@@ -1,0 +1,85 @@
+<div class="dashboard">
+
+  <header class="header">
+    <h2>MedicareConnect</h2>
+    <button (click)="logout()">Logout</button>
+  </header>
+
+  <section class="welcome">
+    <h1>Welcome, Admin!</h1>
+    <p>Manage and monitor the MedicareConnect platform.</p>
+  </section>
+
+  <section class="dashboard-cards">
+
+    <div class="card">
+      <h3>Manage Users</h3>
+      <p>View and manage registered users.</p>
+      <button>View Users</button>
+    </div>
+
+    <div class="card">
+      <h3>Manage Doctors</h3>
+      <p>Review doctor profiles and verification requests.</p>
+      <button>Verify Doctors</button>
+    </div>
+
+    <div class="card">
+      <h3>Appointments</h3>
+      <p>Monitor appointments across the platform.</p>
+      <button>View Appointments</button>
+    </div>
+
+    <div class="card">
+      <h3>Dashboard Reports</h3>
+      <p>View platform activity and reports.</p>
+      <button>View Reports</button>
+    </div>
+
+  </section>
+
+  <section class="applications">
+
+    <div class="section-heading">
+      <div>
+        <h2>Doctor Applications</h2>
+        <p>Review pending doctor registration requests.</p>
+      </div>
+
+      <button (click)="loadApplications()">Refresh</button>
+    </div>
+
+    <p *ngIf="loading">Loading applications...</p>
+
+    <p class="error" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </p>
+
+    <div *ngIf="!loading && applications.length === 0 && !errorMessage" class="empty">
+      No pending doctor applications found.
+    </div>
+
+    <div class="application-list" *ngIf="!loading && applications.length > 0">
+
+      <div class="application-card" *ngFor="let application of applications">
+
+        <h3>{{ application.name }}</h3>
+
+        <p><strong>Email:</strong> {{ application.email }}</p>
+        <p><strong>Phone:</strong> {{ application.phone }}</p>
+        <p><strong>Specialization:</strong> {{ application.specialization }}</p>
+        <p><strong>Qualification:</strong> {{ application.qualification }}</p>
+        <p><strong>Experience:</strong> {{ application.experience }} years</p>
+        <p><strong>Consultation Fee:</strong> ₹{{ application.consultationFee }}</p>
+        <p><strong>Clinic Address:</strong> {{ application.clinicAddress }}</p>
+        <p><strong>About:</strong> {{ application.about }}</p>
+
+        <span class="status">{{ application.status }}</span>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>

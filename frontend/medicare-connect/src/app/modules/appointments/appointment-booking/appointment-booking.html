@@ -1,0 +1,42 @@
+<div class="appointment-container">
+    <h1>Book an Appointment</h1>
+    <p>Find the right doctor and schedule your consultation.</p>
+
+    <div class="appointment-card">
+        <h2>Appointment Details</h2>
+
+        <form [formGroup]="appointmentForm" (ngSubmit)="bookAppointment()">
+
+            <label>Patient Name</label>
+            <input type="text" formControlName="patientName" placeholder="Enter your name">
+
+            <label>Select Doctor</label>
+            <select formControlName="doctor">
+                <option value="">Choose a doctor</option>
+
+                <option *ngFor="let doctor of doctors" [value]="doctor._id">
+                    {{ doctor.name }} - {{ doctor.specialization }}
+                </option>
+            </select>
+
+            <p *ngIf="loadingDoctors">Loading doctors...</p>
+            <p *ngIf="errorMessage" class="error-message">
+                {{ errorMessage }}
+            </p>
+
+            <label>Appointment Date</label>
+            <input type="date" formControlName="appointmentDate">
+
+            <label>Appointment Time</label>
+            <input type="time" formControlName="appointmentTime">
+
+            <label>Reason for Appointment</label>
+            <textarea formControlName="reason" placeholder="Describe your health concern"></textarea>
+
+            <button type="submit" [disabled]="submitting || loadingDoctors">
+                {{ submitting ? 'Booking...' : 'Book Appointment' }}
+            </button>
+
+        </form>
+    </div>
+</div>

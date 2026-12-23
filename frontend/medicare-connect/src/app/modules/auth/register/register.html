@@ -1,0 +1,308 @@
+<div class="min-h-screen bg-[#f8f7f3] p-3 md:p-5 font-sans text-[#1b1f1a]">
+
+    <div
+        class="grid min-h-[calc(100vh-40px)] grid-cols-1 overflow-hidden rounded-xl border border-[#dcdbd5] bg-white lg:grid-cols-2">
+
+        <!-- LEFT IMAGE SECTION -->
+        <section class="relative hidden min-h-full overflow-hidden lg:block">
+
+            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=85"
+                alt="Healthcare professionals" class="absolute inset-0 h-full w-full object-cover">
+
+            <div class="absolute inset-0 bg-gradient-to-t from-[#1b1f1a]/90 via-[#1b1f1a]/20 to-[#1b1f1a]/20"></div>
+
+            <div class="relative flex h-full min-h-[750px] flex-col justify-between p-10 text-[#f8f7f3]">
+
+                <div class="flex items-center gap-3">
+                    <div class="grid h-11 w-11 place-items-center rounded-lg bg-[#2a3723] text-xl font-bold">
+                        M
+                    </div>
+                    <span class="text-xl font-semibold">MedicareConnect</span>
+                </div>
+
+                <div class="max-w-lg">
+
+                    <span
+                        class="mb-4 inline-block rounded-full bg-[#c5a065] px-4 py-2 text-xs font-semibold tracking-widest text-[#1b1f1a]">
+                        YOUR HEALTH MATTERS
+                    </span>
+
+                    <h1 class="mb-5 font-serif text-5xl leading-tight">
+                        Better care.<br>
+                        Healthier lives.
+                    </h1>
+
+                    <p class="max-w-md text-lg leading-8 text-[#f8f7f3]">
+                        Connect with trusted healthcare professionals and make your healthcare journey simpler.
+                    </p>
+
+                </div>
+
+                <p class="text-sm text-[#f8f7f3]/80">
+                    Trusted healthcare, connected with care.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- RIGHT FORM SECTION -->
+        <section class="flex items-center justify-center px-5 py-10 md:px-12 lg:py-12">
+
+            <div class="w-full max-w-xl">
+
+                <!-- MOBILE LOGO -->
+                <div class="mb-8 flex items-center justify-center gap-3 lg:hidden">
+                    <div
+                        class="grid h-11 w-11 place-items-center rounded-lg bg-[#2a3723] text-xl font-bold text-[#f8f7f3]">
+                        M
+                    </div>
+                    <span class="text-xl font-semibold">MedicareConnect</span>
+                </div>
+
+                <!-- HEADING -->
+                <div class="mb-8 text-center">
+
+                    <p class="mb-3 text-sm font-bold tracking-[0.2em] text-[#2a3723]">
+                        WELCOME TO MEDICARECONNECT
+                    </p>
+
+                    <h2 class="font-serif text-4xl font-bold text-[#1b1f1a]">
+                        Create new account
+                    </h2>
+
+                    <p class="mt-3 text-base text-[#1b1f1a]/70">
+                        Join us for a better healthcare experience.
+                    </p>
+
+                </div>
+
+                <form (ngSubmit)="register()" #registerForm="ngForm">
+
+                    <!-- ROLE SELECTION -->
+                    <label class="mb-3 block text-base font-semibold">
+                        I want to join as
+                    </label>
+
+                    <div class="mb-6 grid grid-cols-2 gap-3">
+
+                        <!-- PATIENT -->
+                        <label [ngClass]="role === 'patient'
+                ? 'border-[#2a3723] bg-[#2a3723]/5'
+                : 'border-[#dcdbd5] bg-white'"
+                            class="flex cursor-pointer items-center gap-3 rounded-lg border p-4 transition">
+
+                            <input type="radio" name="role" value="patient" [(ngModel)]="role" class="accent-[#2a3723]">
+
+                            <span>
+                                <strong class="block text-base">Patient</strong>
+                                <small class="text-sm text-[#1b1f1a]/65">
+                                    Book appointments
+                                </small>
+                            </span>
+
+                        </label>
+
+                        <!-- DOCTOR -->
+                        <label [ngClass]="role === 'doctor'
+                ? 'border-[#2a3723] bg-[#2a3723]/5'
+                : 'border-[#dcdbd5] bg-white'"
+                            class="flex cursor-pointer items-center gap-3 rounded-lg border p-4 transition">
+
+                            <input type="radio" name="role" value="doctor" [(ngModel)]="role" class="accent-[#2a3723]">
+
+                            <span>
+                                <strong class="block text-base">Doctor</strong>
+                                <small class="text-sm text-[#1b1f1a]/65">
+                                    Join our team
+                                </small>
+                            </span>
+
+                        </label>
+
+                    </div>
+
+                    <!-- BASIC DETAILS -->
+                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+
+                        <div class="md:col-span-2">
+                            <label class="mb-2 block text-base font-semibold">
+                                Full Name
+                            </label>
+
+                            <input type="text" name="name" [(ngModel)]="name" placeholder="Enter your full name"
+                                required autocomplete="name"
+                                class="w-full rounded-lg border border-[#dcdbd5] bg-white px-4 py-3 text-base text-[#1b1f1a] outline-none transition placeholder:text-[#77776e] focus:border-[#2a3723] focus:ring-2 focus:ring-[#2a3723]/15">
+                        </div>
+
+                        <div class="md:col-span-2">
+                            <label class="mb-2 block text-base font-semibold">
+                                Email Address
+                            </label>
+
+                            <input type="email" name="email" [(ngModel)]="email" placeholder="name@example.com" required
+                                email autocomplete="email"
+                                class="w-full rounded-lg border border-[#dcdbd5] bg-white px-4 py-3 text-base text-[#1b1f1a] outline-none transition placeholder:text-[#77776e] focus:border-[#2a3723] focus:ring-2 focus:ring-[#2a3723]/15">
+                        </div>
+
+                        <div class="md:col-span-2">
+                            <label class="mb-2 block text-base font-semibold">
+                                Phone Number
+                            </label>
+
+                            <input type="tel" name="phone" [(ngModel)]="phone" placeholder="Enter your phone number"
+                                autocomplete="tel"
+                                class="w-full rounded-lg border border-[#dcdbd5] bg-white px-4 py-3 text-base text-[#1b1f1a] outline-none transition placeholder:text-[#77776e] focus:border-[#2a3723] focus:ring-2 focus:ring-[#2a3723]/15">
+                        </div>
+
+                        <div>
+                            <label class="mb-2 block text-base font-semibold">
+                                Password
+                            </label>
+
+                            <input type="password" name="password" [(ngModel)]="password" placeholder="Create password"
+                                required autocomplete="new-password"
+                                class="w-full rounded-lg border border-[#dcdbd5] bg-white px-4 py-3 text-base text-[#1b1f1a] outline-none transition placeholder:text-[#77776e] focus:border-[#2a3723] focus:ring-2 focus:ring-[#2a3723]/15">
+                        </div>
+
+                        <div>
+                            <label class="mb-2 block text-base font-semibold">
+                                Confirm Password
+                            </label>
+
+                            <input type="password" name="confirmPassword" [(ngModel)]="confirmPassword"
+                                placeholder="Confirm password" required autocomplete="new-password"
+                                class="w-full rounded-lg border border-[#dcdbd5] bg-white px-4 py-3 text-base text-[#1b1f1a] outline-none transition placeholder:text-[#77776e] focus:border-[#2a3723] focus:ring-2 focus:ring-[#2a3723]/15">
+                        </div>
+
+                    </div>
+
+                    <!-- DOCTOR DETAILS -->
+                    <div *ngIf="role === 'doctor'" class="mt-7 rounded-lg border border-[#dcdbd5] bg-[#f8f7f3] p-5">
+
+                        <span class="mb-3 inline-block text-xs font-bold tracking-widest text-[#c5a065] uppercase">
+                            Professional Profile
+                        </span>
+
+                        <h3 class="font-serif text-2xl font-bold text-[#1b1f1a]">
+                            Professional Information
+                        </h3>
+
+                        <p class="mb-5 mt-2 text-base text-[#1b1f1a]/70">
+                            Your details will be reviewed by our admin team.
+                        </p>
+
+                        <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+
+                            <div>
+                                <label class="mb-2 block text-base font-semibold">
+                                    Specialization
+                                </label>
+
+                                <input type="text" name="specialization" [(ngModel)]="specialization"
+                                    placeholder="e.g. Cardiologist" required
+                                    class="w-full rounded-lg border border-[#dcdbd5] bg-white px-4 py-3 text-base outline-none focus:border-[#2a3723] focus:ring-2 focus:ring-[#2a3723]/15">
+                            </div>
+
+                            <div>
+                                <label class="mb-2 block text-base font-semibold">
+                                    Qualification
+                                </label>
+
+                                <input type="text" name="qualification" [(ngModel)]="qualification"
+                                    placeholder="e.g. MBBS, MD" required
+                                    class="w-full rounded-lg border border-[#dcdbd5] bg-white px-4 py-3 text-base outline-none focus:border-[#2a3723] focus:ring-2 focus:ring-[#2a3723]/15">
+                            </div>
+
+                            <div>
+                                <label class="mb-2 block text-base font-semibold">
+                                    Experience (Years)
+                                </label>
+
+                                <input type="number" name="experience" [(ngModel)]="experience" min="0"
+                                    placeholder="Years" required
+                                    class="w-full rounded-lg border border-[#dcdbd5] bg-white px-4 py-3 text-base outline-none focus:border-[#2a3723] focus:ring-2 focus:ring-[#2a3723]/15">
+                            </div>
+
+                            <div>
+                                <label class="mb-2 block text-base font-semibold">
+                                    Consultation Fee (₹)
+                                </label>
+
+                                <input type="number" name="consultationFee" [(ngModel)]="consultationFee" min="0"
+                                    placeholder="Enter fee" required
+                                    class="w-full rounded-lg border border-[#dcdbd5] bg-white px-4 py-3 text-base outline-none focus:border-[#2a3723] focus:ring-2 focus:ring-[#2a3723]/15">
+                            </div>
+
+                            <div class="md:col-span-2">
+                                <label class="mb-2 block text-base font-semibold">
+                                    Clinic Address
+                                </label>
+
+                                <textarea name="clinicAddress" [(ngModel)]="clinicAddress"
+                                    placeholder="Enter clinic address" required rows="3"
+                                    class="w-full rounded-lg border border-[#dcdbd5] bg-white px-4 py-3 text-base outline-none focus:border-[#2a3723] focus:ring-2 focus:ring-[#2a3723]/15"></textarea>
+                            </div>
+
+                            <div class="md:col-span-2">
+                                <label class="mb-2 block text-base font-semibold">
+                                    About You (Optional)
+                                </label>
+
+                                <textarea name="about" [(ngModel)]="about"
+                                    placeholder="Describe your professional background" rows="3"
+                                    class="w-full rounded-lg border border-[#dcdbd5] bg-white px-4 py-3 text-base outline-none focus:border-[#2a3723] focus:ring-2 focus:ring-[#2a3723]/15"></textarea>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- MESSAGES -->
+                    <p *ngIf="errorMessage"
+                        class="mt-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">
+                        {{ errorMessage }}
+                    </p>
+
+                    <p *ngIf="successMessage"
+                        class="mt-4 rounded-lg border border-green-200 bg-green-50 p-3 text-sm text-green-800">
+                        {{ successMessage }}
+                    </p>
+
+                    <!-- REGISTER BUTTON -->
+                    <button type="submit" [disabled]="loading || registerForm.invalid"
+                        class="mt-6 w-full rounded-lg bg-[#2a3723] px-5 py-4 text-base font-semibold text-[#f8f7f3] transition hover:bg-[#394a30] disabled:cursor-not-allowed disabled:opacity-50">
+                        {{ loading ? 'Creating Account...' : 'Create Account' }}
+                    </button>
+
+                </form>
+
+                <!-- GOOGLE REGISTRATION -->
+                <div class="my-6 flex items-center gap-4 text-sm text-[#1b1f1a]/50">
+                    <div class="h-px flex-1 bg-[#dcdbd5]"></div>
+                    OR
+                    <div class="h-px flex-1 bg-[#dcdbd5]"></div>
+                </div>
+
+                <button type="button" (click)="googleRegister()" [disabled]="loading"
+                    class="flex w-full items-center justify-center gap-3 rounded-lg border border-[#dcdbd5] bg-white px-5 py-3 text-base font-semibold text-[#1b1f1a] transition hover:bg-[#f8f7f3] disabled:opacity-50">
+                    <span class="font-bold text-blue-600">G</span>
+                    Continue with Google
+                </button>
+
+                <!-- LOGIN LINK -->
+                <p class="mt-7 text-center text-base text-[#1b1f1a]/70">
+                    Already have an account?
+                    <a routerLink="/login" class="font-bold text-[#2a3723] underline underline-offset-4">
+                        Sign in
+                    </a>
+                </p>
+
+                <p class="mt-5 text-center text-sm text-[#1b1f1a]/55">
+                    <span class="text-[#c5a065]">●</span>
+                    Your information is securely protected.
+                </p>
+
+            </div>
+        </section>
+
+    </div>
+</div>

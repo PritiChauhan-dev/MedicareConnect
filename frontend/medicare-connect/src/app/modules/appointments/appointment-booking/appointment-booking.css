@@ -1,0 +1,84 @@
+.appointment-container {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+}
+
+.appointment-container h1 {
+    color: #176b87;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.appointment-container>p {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.appointment-card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+.appointment-card h2 {
+    color: #176b87;
+    margin-bottom: 25px;
+}
+
+.appointment-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.appointment-card label {
+    font-weight: 600;
+    color: #333;
+    margin-top: 8px;
+}
+
+.appointment-card input,
+.appointment-card select,
+.appointment-card textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d5dce1;
+    border-radius: 7px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.appointment-card textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.appointment-card button {
+    margin-top: 18px;
+    padding: 14px;
+    background: #176b87;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.appointment-card button:hover {
+    background: #10536b;
+}
+
+@media (max-width: 600px) {
+    .appointment-container {
+        margin: 20px auto;
+        padding: 12px;
+    }
+
+    .appointment-card {
+        padding: 20px;
+    }
+}
